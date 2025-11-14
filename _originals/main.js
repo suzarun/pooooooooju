@@ -18,22 +18,37 @@ const musics = [
 ];
 const audio = document.querySelector("audio");
 function playAudio(currentLocation) {
-  audio.src = musics[currentLocation - 1];
-  audio.play();
+  const track = musics[currentLocation - 1];
+  if (!track) {
+    audio.pause();
+    return;
+  }
+  audio.src = track;
+  audio.play().catch(() => {});
 }
 // Event Listener
 prevBtn.addEventListener("click", goPrevPage);
 nextBtn.addEventListener("click", goNextPage);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") goNextPage();
+  if (e.key === "ArrowLeft") goPrevPage();
+});
 
 // Business Logic
 let currentLocation = 1;
 let numOfPapers = 5;
 let maxLocation = numOfPapers + 1;
 
+function buttonOffset() {
+  return window.innerWidth >= 700 ? 180 : 90;
+}
+
 function openBook() {
+  const o = buttonOffset();
   book.style.transform = "translateX(50%)";
-  prevBtn.style.transform = "translateX(-180px)";
-  nextBtn.style.transform = "translateX(180px)";
+  prevBtn.style.transform = "translateX(" + -o + "px)";
+  nextBtn.style.transform = "translateX(" + o + "px)";
 }
 
 function closeBook(isAtBeginning) {
