@@ -49,6 +49,11 @@ export const options = {
       "Move the papers",
       "Notes on a fridge, and what is inside it",
       "https://poooooooju.vercel.app/"
+    ],
+    [
+      "Still",
+      "One star for every day since",
+      "https://suzarun.github.io/days/"
     ]
   ]
 };
