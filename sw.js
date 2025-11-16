@@ -1,5 +1,5 @@
 // Keeps the page working without internet. The song is never stored.
-const V = 'book-c0cc4f84', FILES = ["./","kit.css","kit.js","style.css","script.js","words.js","manifest.webmanifest","404.html","fonts/kalam.woff2","fonts/yatra.woff2","icons/icon.svg","icons/icon-192.png","assets/rose.webp","assets/moon.webp","assets/lotus.webp","assets/clouds.webp","assets/her.webp"];
+const V = 'book-f08054ed', FILES = ["./","kit.css","kit.js","style.css","script.js","words.js","manifest.webmanifest","404.html","fonts/kalam.woff2","fonts/yatra.woff2","icons/icon.svg","icons/icon-192.png","assets/rose.webp","assets/moon.webp","assets/lotus.webp","assets/clouds.webp","assets/her.webp"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('book-') && k !== V)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
